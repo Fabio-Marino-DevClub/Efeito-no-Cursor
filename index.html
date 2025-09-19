@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Curso-Efeito</title>
+</head>
+<body>
+    <div class="cursor"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        let body = document.querySelector('body');
+        body.onclick = function(){
+            body.classList.toggle('dark');
+        }
+
+        let cursor = document.querySelector('.cursor');
+        for (let i=0; i<200; i++){
+            let circle = document.createElement('div');
+            circle.classList.add('circle');
+            cursor.appendChild(circle);
+        }
+        document.body.addEventListener("mousemove", e =>{
+            gsap.to(".circle", {
+                x: e.clientX,
+                y: e.clientY,
+                stagger: -0.0025,
+                scale:(i, target) => {
+                    return 1 + (i * (2 / 200));
+                }
+            })
+        })
+    </script>
+</body>
+</html>
